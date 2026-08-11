@@ -1394,6 +1394,7 @@ textarea.campo-form {
 .contato-card:hover .contato-icone {
     background: rgba(99, 102, 241, 0.22);
 }
+
 /* ==================================
    CONTATO - DUAS COLUNAS
 ================================== */
@@ -1431,40 +1432,161 @@ textarea.campo-form {
     box-sizing: border-box;
 }
 
-/* CELULAR / TABLET */
-@media (max-width: 850px) {
+/* ==================================
+   RESPONSIVIDADE DO PORTFÓLIO
+================================== */
 
-    .contato-conteudo {
-        grid-template-columns: 1fr;
-    }
-
+html,
+body {
+    width: 100%;
+    overflow-x: hidden;
 }
 
 @media (max-width: 850px) {
+
+    /* MENU */
+
+    .navegacao {
+        padding: 1rem 0;
+        overflow: hidden;
+    }
+
+    .menu {
+        justify-content: flex-start;
+        gap: 1.5rem;
+        padding: 0 1rem;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+    }
+
+    .menu::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* CABEÇALHO */
+
+    .cabecalho {
+        padding: 7rem 1.2rem 4rem;
+        text-align: center;
+    }
+
+    /* SOBRE */
 
     .sobre-conteudo {
         grid-template-columns: 1fr;
     }
 
+    /* TECNOLOGIAS */
+
+    .tecnologias-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* PROJETOS */
+
+    .projeto-destaque,
+    .projeto-destaque.projeto-invertido {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+        width: 100%;
+    }
+
+    .projeto-imagem-link {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        order: 1;
+    }
+
+    .projeto-conteudo {
+        width: 100%;
+        min-width: 0;
+        padding: 0;
+        order: 2;
+    }
+
+    .projeto-imagem-box {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .projeto-imagem {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        object-fit: contain;
+    }
+
+    /* BIBLIOTECA E CONTATO */
+
+    .biblioteca-destaque {
+        width: 100%;
+        margin: 60px 0 30px;
+        padding: 40px 25px;
+    }
+
+    .contato-conteudo {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 600px) {
 
-    .sobre {
-        padding: 5rem 1rem;
+    .cabecalho h1 {
+        font-size: 2.2rem;
     }
 
-    .sobre-texto,
-    .sobre-informacoes {
-        padding: 24px;
+    .foto-perfil {
+        width: 190px;
+        height: 200px;
     }
 
-    .sobre-texto h3 {
-        font-size: 1.4rem;
+    .sobre,
+    .tecnologias,
+    .projetos,
+    .contatos {
+        padding-left: 1rem;
+        padding-right: 1rem;
     }
 
-    .sobre-item {
-        align-items: flex-start;
+    .tecnologias-grid {
+        grid-template-columns: 1fr;
     }
 
+    .tecnologia-card {
+        width: 100%;
+        padding: 22px;
+    }
+
+    .projeto-conteudo h3 {
+        font-size: 2rem;
+    }
+
+    .projeto-descricao {
+        font-size: 1rem;
+    }
+
+    .projeto-botoes {
+        flex-direction: column;
+    }
+
+    .projeto-botao {
+        width: 100%;
+        text-align: center;
+    }
+
+    .biblioteca-destaque {
+        padding: 30px 18px;
+    }
+
+    .biblioteca-titulo {
+        font-size: 1.7rem;
+    }
+
+    .formulario-contato {
+        padding: 22px;
+    }
 }
